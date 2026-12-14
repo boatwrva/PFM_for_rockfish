@@ -1,9 +1,9 @@
 """
 This is the one place where you set the path structure for the PFM.
 The info is stored in the dict PFM.
-All? paths are pathlib.Path objects.
-Users should copy this and edit it appropriately in get_model_info.
+All? paths are pathlib.Path objects.ropriately in get_model_info.
 
+Users should copy this and edit it app
 Victoria edits: 
 Dec 11, 2025: change file locations for project and scratch folders on rockfish 
 Jan 24, 2026: modifying executable name to coawstM; making more adaptable to location change with different folders, adapting for SWAN truncation 
@@ -105,9 +105,9 @@ def create_model_info_dict():
 
     if run_type == 'hindcast': # note hycom with tides starts on 2024-10-10 1200...
         # starting from LPL LV4 BCs and ICs from Xioadong's runs
-        sim_start_time = '2019090100' # the simulation start time is in yyyymmddhh format
+        sim_start_time = '2019060100' # the simulation start time is in yyyymmddhh format
         # note: 2024101100 is the 1st day of hycom with tides hycom data.
-        sim_end_time   = '2019090200' # this is the very last time of the full simulation
+        sim_end_time   = '2019060200' # this is the very last time of the full simulation
         PFM['forecast_days'] = 1.0 # for now we do 1 day sub simulations
         PFM['hindcast_duration'] = 12 # how long the hindcast will be in days
         # set the simulation end time. An integer number of days past the start time
