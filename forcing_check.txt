@@ -1,0 +1,53 @@
+==============================================================================
+/expanse/lustre/projects/sdu151/vboatwright/boat_roms/PFM_dir/simulations/grids/GRID_LV4_Bdem_r020_6river_hplus.nc
+  dim xi_rho = 482
+  dim eta_rho = 909
+  -> Lm = 480, Mm = 907
+==============================================================================
+/expanse/lustre/projects/sdu151/vboatwright/boat_roms/PFM_dir/model_forcing/LPL_LV4/BC_LV4_LPL_20192020_hp01.nc
+  dim xi_rho = 482
+  dim eta_rho = 909
+  dim s_rho = 15
+  -> Lm = 480, Mm = 907
+  theta_s = [4.5]
+  theta_b = [3.]
+  Tcline = [3.5]
+  hc = [3.5]
+  zeta_time                    n=  1080  first=7450.5417  last=7495.5000  units=days
+  v2d_time                     n=  1080  first=7450.5417  last=7495.5000  units=days
+  v3d_time                     n=  1080  first=7450.5417  last=7495.5000  units=days
+  salt_time                    n=  1080  first=7450.5417  last=7495.5000  units=days
+  temp_time                    n=  1080  first=7450.5417  last=7495.5000  units=days
+  dye_time                     n=     2  first=7450.5417  last=7495.5000  units=days
+==============================================================================
+/expanse/lustre/projects/sdu151/vboatwright/boat_roms/PFM_dir/model_forcing/LPL_LV4/IC_LV4_LPL_20190601_hplus.nc
+  dim xi_rho = 482
+  dim eta_rho = 909
+  dim s_rho = 15
+  -> Lm = 480, Mm = 907
+  theta_s = [4.5]
+  theta_b = [3.]
+  Tcline = [3.5]
+  hc = [3.5]
+  ocean_time                   n=     1  first=7456.5000  last=7456.5000  units=days
+==============================================================================
+/expanse/lustre/projects/sdu151/vboatwright/boat_roms/PFM_dir/model_forcing/LPL_LV4/river/river_6river_utc_20190601_20201001.nc
+  dim xi_rho = 482
+  dim eta_rho = 909
+  dim s_rho = 15
+  -> Lm = 480, Mm = 907
+  theta_s = [4.5]
+  theta_b = [3.]
+  Tcline = [3.5]
+  hc = [3.5]
+  river_time                   n= 11713  first=7456.0000  last=7944.0000  units=days
+==============================================================================
+/expanse/lustre/projects/sdu151/vboatwright/boat_roms/PFM_dir/model_forcing/LPL_LV4/atm/roms_nam_LV4_LPL20190515_20190614.nc
+  ocean_time                   n=   241  first=7439.0000  last=7469.0000  units=days
+  wind_time                    n=   241  first=7439.0000  last=7469.0000  units=days
+  pair_time                    n=   241  first=7439.0000  last=7469.0000  units=days
+  tair_time                    n=   241  first=7439.0000  last=7469.0000  units=days
+  qair_time                    n=   241  first=7439.0000  last=7469.0000  units=days
+  rain_time                    n=   241  first=7439.0000  last=7469.0000  units=days
+  srf_time                     n=   241  first=7439.0000  last=7469.0000  units=days
+  lrf_time                     n=   241  first=7439.0000  last=7469.0000  units=days
