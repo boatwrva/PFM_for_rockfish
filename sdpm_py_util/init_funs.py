@@ -28,7 +28,7 @@ def evaluate_function_from_file(file_path, function_name, *args):
         *args: Positional arguments to pass to the function.
 
     Returns:
-        The result of the function call, or None if an error occurs.
+        The result of the function call. Any error is printed with a full traceback and re-raised.
     """
     try:
         with open(file_path, 'r') as file:
@@ -47,15 +47,13 @@ def evaluate_function_from_file(file_path, function_name, *args):
         result = func(*args)
         return result
     
-    except FileNotFoundError:
-        print(f"Error: File not found: {file_path}")
-        return None
-    except KeyError:
-        print(f"Error: Function '{function_name}' not found in file.")
-        return None
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        return None
+    except Exception:
+        # do NOT swallow errors here: returning None just causes a confusing
+        # "'NoneType' object is not subscriptable" later in initialize_model
+        import traceback
+        print(f"ERROR while evaluating {function_name}() from {file_path}:")
+        traceback.print_exc()
+        raise
 
 def get_hindcast_days(t1,tend,dt):
     # this function returns a list of strings for the range of hindcasts.
