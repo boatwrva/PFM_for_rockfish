@@ -257,7 +257,7 @@ def display_timing_info(pkl_fnm):
 
     print('\n')
     print(f'----------------------------------------------------------------------')
-    print(f'{''}{'PFM general information' : ^70}{''}')
+    print(f'PFM general information')
     print(f'----------------------------------------------------------------------')
     print(PFM['start_time'].strftime("%Y-%m-%d %H:%M"), '    :    simulation started [local time]')
     print(PFM['fetch_time'].strftime("%Y-%m-%d %H:%M"), '    :    forecast start time [UTC]')
