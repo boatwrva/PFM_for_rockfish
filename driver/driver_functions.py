@@ -8,6 +8,9 @@ import run_funs as runfuns
 import init_funs_forecast as initfuns
 import util_functions as utilfuns
 import ocn_funs_forecast as ocnfuns_fore
+# make sure we use the python from path (initiated from jupyter notebook)
+import os, sys
+os.environ['PATH'] = os.path.dirname(sys.executable) + os.pathsep + os.environ['PATH']
 
 #from make_LV1_dotin_and_SLURM import make_LV1_dotin_and_SLURM
 #from run_slurm_LV1 import run_slurm_LV1

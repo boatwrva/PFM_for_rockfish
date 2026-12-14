@@ -9,6 +9,10 @@ import subprocess
 sys.path.append('../sdpm_py_util')
 import init_funs_forecast as initfuns
 
+# make sure we use the python from path (initiated from jupyter notebook)
+import os, sys
+os.environ['PATH'] = os.path.dirname(sys.executable) + os.pathsep + os.environ['PATH']
+
 
 def archive_hind_nc(nc_type,lvl_str,pkl_fnm):
     PFM = initfuns.get_model_info(pkl_fnm)

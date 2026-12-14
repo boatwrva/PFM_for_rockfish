@@ -12,6 +12,11 @@ import cftime
 
 sys.path.append('../sdpm_py_util')
 
+# make sure we use the python from path (initiated from jupyter notebook)
+import os, sys
+os.environ['PATH'] = os.path.dirname(sys.executable) + os.pathsep + os.environ['PATH']
+
+
 # feb 19, 2026: having trouble with grib2io :(
 # comment out ocn_functions for now
 # import ocn_functions as ocnfuns
