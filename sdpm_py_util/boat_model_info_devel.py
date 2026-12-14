@@ -542,8 +542,8 @@ def create_model_info_dict():
     if PFM['lv4_model'] == 'COAWST': 
         PFM['lv4_executable']          = 'coawstM_boatdye' # 'coawstM'  
     if PFM['lv4_model'] == 'ROMS': 
-        # PFM['lv4_executable']          = 'ROMS_realistic.bin'
-        PFM['lv4_executable']          = 'romsG' # using debug 
+        # PFM['lv4_executable']          = 'ROMS_realistic.bin'; or romsG would be from a debug compilation
+        PFM['lv4_executable']          = 'ROMS_realistic_with_rivers.bin'
 
     
     print('we got to the executables') 
