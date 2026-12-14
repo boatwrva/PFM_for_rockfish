@@ -953,7 +953,7 @@ def run_hind_LV4(t1str,pkl_fnm):
     runfuns.run_slurm_LV4(pkl_fnm, 'hind')
 
     os.chdir('../driver')
-    print(f'running LV4 with { MI['lv4_model'] } took:')
+    print(f"running LV4 with { MI['lv4_model'] } took:")
     t2 = datetime.now()
     print(t2-t1)
     print('\n')

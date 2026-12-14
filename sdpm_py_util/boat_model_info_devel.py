@@ -253,7 +253,7 @@ def create_model_info_dict():
             
     
     print('we got to (and have!) all the grid files') 
-    print(f'grid file is: {PFM['lv3_grid_file_full']}')
+    print(f"grid file is: {PFM['lv3_grid_file_full']}")
 
     
     # atm options for run_type = 'forecast' are: nam_nest, gfs, gfs_1hr, ecmwf
