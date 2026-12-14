@@ -49,7 +49,7 @@ def driver_run_hind_LV123( input_py_full, pkl_fnm ):
         initfuns.add_file_names_2MI( time1, pkl_fnm )
 
         t0_t = datetime.now()
-        print(f"{'\n'}")
+        print(f"\n")
         print(f"{'='*60}")
         time2 = MI['end_times_str'][cnt_t]
         print('doing a sub simulation from ' + time1 + ' to ' + time2)
@@ -98,7 +98,7 @@ def driver_run_hind_LV123( input_py_full, pkl_fnm ):
         cnt_t = cnt_t + 1
 
 
-    print(f"{'\n'}")
+    print(f"\n")
     print(f"{'='*60}")
     print('done with full simulation. this took')
     print(datetime.now() - t00)
@@ -136,7 +136,7 @@ def driver_run_hind_LV123_edited_by_Matt( pkl_fnm ):
         initfuns.add_file_names_2MI( time1, pkl_fnm )
 
         t0_t = datetime.now()
-        print(f"{'\n'}")
+        print(f"\n")
         print(f"{'='*60}")
         time2 = MI['end_times_str'][cnt_t]
         print('doing a sub simulation from ' + time1 + ' to ' + time2)
@@ -182,7 +182,7 @@ def driver_run_hind_LV123_edited_by_Matt( pkl_fnm ):
         cnt_t = cnt_t + 1
 
 
-    print(f"{'\n'}")
+    print(f"\n")
     print(f"{'='*60}")
     print('done with full simulation. this took')
     print(datetime.now() - t00)
