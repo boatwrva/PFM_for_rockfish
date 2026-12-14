@@ -275,7 +275,7 @@ def plot_atm_r_fields(ATM_R, RMG, PFM, show=False, fields_to_plot=None, forecast
         ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{x:.2f}'))
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f'{y:.2f}'))
 
-        annotation = f'Timestamp: {start_time.strftime("%Y-%m-%d %H:%M:%S")} | Model: {PFM['atm_model']} | Forecast Hour: {forecast_hours:.1f}'
+        annotation = f'Timestamp: {start_time.strftime("%Y-%m-%d %H:%M:%S")} | Model: {PFM["atm_model"]} | Forecast Hour: {forecast_hours:.1f}'
         ax.text(0.5, 1.05, annotation, transform=ax.transAxes, ha='center', fontsize=12)
         
         output_dir = PFM['lv1_plot_dir']
@@ -490,18 +490,18 @@ def plot_all_fields_in_one(lv, show=False, fields_to_plot=None, forecast_hour=No
                 ax.set_yticks(np.round(np.linspace(np.min(lat), np.max(lat), num=5), 2))
                 ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{x:.2f}'))
                 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f'{y:.2f}'))
-                annotation = f'raw atm. {start_time.strftime("%Y-%m-%d %H:%M:%S")} | Model: {PFM['atm_model']} | Forecast Hour: {forecast_hours:.1f}'
+                annotation = f'raw atm. {start_time.strftime("%Y-%m-%d %H:%M:%S")} | Model: {PFM["atm_model"]} | Forecast Hour: {forecast_hours:.1f}'
             else:
                 ax.set_xticks(np.round(np.linspace(np.min(lon_r), np.max(lon_r), num=5), 2))
                 ax.set_yticks(np.round(np.linspace(np.min(lat_r), np.max(lat_r), num=5), 2))
                 ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{x:.2f}'))
                 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda y, _: f'{y:.2f}'))
-                annotation = f'LV{lv} atm. {start_time.strftime("%Y-%m-%d %H:%M:%S")} | Model: {PFM['atm_model']} | Forecast Hour: {forecast_hours:.1f}'
+                annotation = f'LV{lv} atm. {start_time.strftime("%Y-%m-%d %H:%M:%S")} | Model: {PFM["atm_model"]} | Forecast Hour: {forecast_hours:.1f}'
 
             ax.text(0.5, 1.05, annotation, transform=ax.transAxes, ha='center', fontsize=12)
         
         # Save the plot for each field
-        filename = f'{output_dir}/{timestamp}_{PFM['atm_model']}_ATMandATMR_{field}_hour_{forecast_hours}.png'
+        filename = f"{output_dir}/{timestamp}_{PFM['atm_model']}_ATMandATMR_{field}_hour_{forecast_hours}.png"
         plt.savefig(filename, dpi=300, bbox_inches='tight')
         if show is True:
             plt.tight_layout()
