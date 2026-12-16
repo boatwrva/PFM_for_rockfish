@@ -107,9 +107,9 @@ def create_model_info_dict():
         # starting from LPL LV4 BCs and ICs from Xioadong's runs: first IC is 2019-06-01 12:00
         sim_start_time = '2019060112' # the simulation start time is in yyyymmddhh format
         # note: 2024101100 is the 1st day of hycom with tides hycom data.
-        sim_end_time   = '2019060500' # this is the very last time of the full simulation
+        sim_end_time   = '2019060312' # this is the very last time of the full simulation
         PFM['forecast_days'] = 1.0 # for now we do 1 day sub simulations
-        PFM['hindcast_duration'] = 12 # how long the hindcast will be in days
+        PFM['hindcast_duration'] = 2 # how long the hindcast will be in days
         # set the simulation end time. An integer number of days past the start time
         # We will loop over days until we get to this time.
         PFM['auto_start_hind'] = True
