@@ -1197,7 +1197,7 @@ def make_LV4_coawst_dotins_dotsb(pkl_fnm,mod_type):
     D['nrows']  = PFM['gridinfo']['L4','Mm']   # number in y
     D['ncols_swan'] = D['ncols'] + 1
     D['nrows_swan'] = D['nrows'] + 1
-    D['nz']     = PFM['stretching']['L4','Nz']     # number of vertical levels: 40
+    D['nz']     = PFM['stretching']['L4','Nz']     # number of vertical levels
     D['ntilei'] = PFM['gridinfo']['L4','ntilei']
     D['ntilej'] = PFM['gridinfo']['L4','ntilej']
     
@@ -1212,7 +1212,7 @@ def make_LV4_coawst_dotins_dotsb(pkl_fnm,mod_type):
     if PFM['lv4_model'] == 'ROMS':
         D['ncols']  = PFM['gridinfo']['L4','Lm']
         D['nrows']  = PFM['gridinfo']['L4','Mm']
-        D['nz']     = PFM['stretching']['L4','Nz']     # number of vertical levels: 40
+        D['nz']     = PFM['stretching']['L4','Nz']     # number of vertical levels
         D['ntilei'] = PFM['gridinfo']['L4','ntilei']
         D['ntilej'] = PFM['gridinfo']['L4','ntilej']
         D['np']     = PFM['gridinfo']['L4','np']
@@ -1354,7 +1354,7 @@ def make_LV4_coawst_dotins_dotsb(pkl_fnm,mod_type):
     if  PFM['lv4_model'] == 'ROMS': 
         lv4_logfile_local      = 'LV4_forecast_onlyROMS.log'
     
-    # making 'sb' file - sb for swll, sh for rockfish/estuaries
+    # making 'sb' file - sb for swll/expanse, sh for rockfish/estuaries
     if PFM['server'] == 'swell': 
         # use slurm so make an .sb file
         lv4_sbfile_local       = 'LV4_SLURM.sb'

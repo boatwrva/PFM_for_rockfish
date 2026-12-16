@@ -1137,24 +1137,23 @@ PIO_I2C_Preq = 65                 ! Maximum pending I2C requests
      NFFILES == 1                          ! number of unique forcing files
 
 ! my files
-     FRCNAME == $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190515_20190614.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20191012_20191111.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200310_20200409.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200807_20200906.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190614_20190714.nc \ 
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20191111_20191211.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200409_20200509.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200906_20201001.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190714_20190813.nc \ 
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20191211_20200110.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200509_20200608.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190813_20190912.nc \ 
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200110_20200209.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200608_20200708.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190912_20191012.nc \ 
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200209_20200310.nc \
-               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200708_20200807.nc \
-
+     FRCNAME == $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190515_20190614.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190614_20190714.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190714_20190813.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190813_20190912.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20190912_20191012.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20191012_20191111.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20191111_20191211.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20191211_20200110.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200110_20200209.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200209_20200310.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200310_20200409.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200409_20200509.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200509_20200608.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200608_20200708.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200708_20200807.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200807_20200906.nc |
+               $lv4_forc_dir$/atm/roms_nam_LV4_LPL20200906_20201001.nc 
 
 ! Output NetCDF file names, [1:Ngrids].
 

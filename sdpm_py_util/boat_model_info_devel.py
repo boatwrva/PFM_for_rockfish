@@ -104,10 +104,10 @@ def create_model_info_dict():
 
 
     if run_type == 'hindcast': # note hycom with tides starts on 2024-10-10 1200...
-        # starting from LPL LV4 BCs and ICs from Xioadong's runs
-        sim_start_time = '2019060100' # the simulation start time is in yyyymmddhh format
+        # starting from LPL LV4 BCs and ICs from Xioadong's runs: first IC is 2019-06-01 12:00
+        sim_start_time = '2019060112' # the simulation start time is in yyyymmddhh format
         # note: 2024101100 is the 1st day of hycom with tides hycom data.
-        sim_end_time   = '2019060200' # this is the very last time of the full simulation
+        sim_end_time   = '2019060500' # this is the very last time of the full simulation
         PFM['forecast_days'] = 1.0 # for now we do 1 day sub simulations
         PFM['hindcast_duration'] = 12 # how long the hindcast will be in days
         # set the simulation end time. An integer number of days past the start time
@@ -431,8 +431,18 @@ def create_model_info_dict():
     tt['L3','ndtfast'] = 15
     tt['L3','forecast_days'] = PFM['forecast_days']
 
-    tt['L4','dtsec'] = 2
-    tt['L4','ndtfast'] = 8
+    # SD-TJRE: 
+    if model_location == 'SDTJ':     
+        print('SD - TJ timing settings for LV4')
+        tt['L4','dtsec'] = 2
+        tt['L4','ndtfast'] = 8
+    # LPL: 
+    if model_location == 'LPL':     
+        print('LPL (based on Xiaodong run) timing settings for LV4')
+        tt['L4','dtsec'] = 2.4
+        tt['L4','ndtfast'] = 24
+
+
     tt['L4','forecast_days'] = PFM['forecast_days']
 
     #  max slurm time for level 1,2,3,4, in minutes
