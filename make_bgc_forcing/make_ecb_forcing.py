@@ -2,7 +2,7 @@
 """
 make_ecb_forcing.py
 ===================
-Convert UCLA-ROMS BEC climatology files (60 BEC s-levels, multiple phyto groups, zoo, etc) into ROMS-ECB tracers on the LV4 grid (15 s-levels) and append them to copies of the existing physics-only IC and BC files.
+Convert UCLA-ROMS BEC climatology files (60 BEC s-levels, mutiple phyto; 1 zoo; etc groups) into ROMS-ECB tracers on the LV4 grid (15 s-levels) and append them to copies of the existing physics-only IC and BC files.
 
   IC : BEC full-domain monthly climatology (already on LV4 horizontal grid)
        + physics IC  ->  IC with physics + 18 ECB tracers
@@ -14,7 +14,8 @@ ECB tracers (ecb_var.h; iCalc = dissolved calcium, iDON_/iDOC_ = semilabile DOM)
   iNO3_ iNH4_ iPO4_ iPhyt iZoop iLDeN iSDeN iChlo iTIC_ iTAlk iLDeC iSDeC
   iOxyg iDON_ iDOC_ irDON irDOC iCalc
 
-NetCDF variable names / time-variable names / units are read from ROMS's varinfo.yaml (--varinfo) so they match exactly what your executable expects.
+NetCDF variable names / time-variable names / units are read from ROMS's
+varinfo.yaml (--varinfo) so they match exactly what your executable expects.
 If --varinfo is omitted, DEFAULT_NAMES below (GUESSES) are used.
 
 Example
@@ -227,7 +228,7 @@ def build_target(ic, get_bec, spatial_ndim, i0, w, depth, dist_km):
     n_bad = int(np.isnan(out).sum())
     if n_bad:
         print(f"    WARNING {ic}: {n_bad} NaNs left after fill -> 0")
-    return np.nan_to_num(out)
+    return np.clip(np.nan_to_num(out), 0.0, None)   # BEC clim/interp leaves small negatives
 
 
 # =============================================================================
@@ -302,9 +303,25 @@ def bry_index(side, blon, blat, lon, lat):
     return j, elon.size
 
 
-def doy_position(tvals, units, calendar):
+UNIT_SECONDS = {"s": 1, "sec": 1, "second": 1, "seconds": 1, "min": 60, "minutes": 60,
+                "h": 3600, "hr": 3600, "hour": 3600, "hours": 3600, "day": 86400, "days": 86400}
+
+
+def doy_position(tvals, units, calendar, time_ref):
+    """Record times -> fractional day-of-year position. Handles non-CF units such as
+    'seconds' / 'days' (no 'since') by using time_ref (ROMS TIME_REF) as the origin."""
+    tvals = np.asarray(tvals, float)
+    if units is None or "since" not in str(units).lower():
+        word = str(units).strip().lower().split()[0] if units else ""
+        if word not in UNIT_SECONDS:
+            sys.exit(f"Cannot interpret time units {units!r}; pass --time-units "
+                     f"'seconds since 1970-01-01' (or similar) matching your TIME_REF.")
+        tvals = tvals * UNIT_SECONDS[word]
+        units = f"seconds since {time_ref}"
+        print(f"  time units {word!r} are not CF: assuming origin {time_ref} (check vs TIME_REF in roms.in)")
     dates = nc.num2date(tvals, units, calendar=calendar,
                         only_use_cftime_datetimes=False, only_use_python_datetimes=True)
+    print(f"  BC record times span {dates[0]} -> {dates[-1]}  ({len(dates)} records)")
     pos = []
     for d in dates:
         dd = 28 if (d.month == 2 and d.day == 29) else d.day     # Feb 29 -> Feb 28
@@ -369,7 +386,9 @@ def make_bc(args, vi):
     # time mapping: physics-BC record times -> climatological DOY (365, Feb29 -> Feb28)
     tsrc = phys["salt_time"]
     tvals = tsrc[:]
-    pos = doy_position(tvals, tsrc.units, getattr(tsrc, "calendar", "standard"))
+    units = args.time_units or getattr(tsrc, "units", None)
+    print(f"  salt_time units attribute: {getattr(tsrc, 'units', None)!r}")
+    pos = doy_position(tvals, units, getattr(tsrc, "calendar", "standard"), args.time_ref)
     t0 = np.floor(pos).astype(int) % 365
     t1 = (t0 + 1) % 365
     tw = pos - np.floor(pos)
@@ -418,6 +437,9 @@ def main():
     p.add_argument("--varinfo", help="path to ROMS varinfo.yaml (ECB names/time vars/units)")
     p.add_argument("--phys-ic"); p.add_argument("--bec-ic"); p.add_argument("--out-ic")
     p.add_argument("--phys-bc"); p.add_argument("--bec-bc"); p.add_argument("--out-bc")
+    p.add_argument("--time-ref", default="1970-01-01 00:00:00",
+                   help="origin date used if the BC time units have no 'since' (match ROMS TIME_REF)")
+    p.add_argument("--time-units", help="override BC time units, e.g. 'seconds since 1970-01-01'")
     p.add_argument("--src-vtransform", type=int, default=2, help="BEC Vtransform (default 2)")
     p.add_argument("--tgt-vtransform", type=int, default=2, help="physics BC Vtransform (BC file has none; default 2)")
     a = p.parse_args()
