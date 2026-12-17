@@ -437,7 +437,7 @@ def main():
     p.add_argument("--varinfo", help="path to ROMS varinfo.yaml (ECB names/time vars/units)")
     p.add_argument("--phys-ic"); p.add_argument("--bec-ic"); p.add_argument("--out-ic")
     p.add_argument("--phys-bc"); p.add_argument("--bec-bc"); p.add_argument("--out-bc")
-    p.add_argument("--time-ref", default="1970-01-01 00:00:00",
+    p.add_argument("--time-ref", default="1999-01-01 00:00:00",
                    help="origin date used if the BC time units have no 'since' (match ROMS TIME_REF)")
     p.add_argument("--time-units", help="override BC time units, e.g. 'seconds since 1970-01-01'")
     p.add_argument("--src-vtransform", type=int, default=2, help="BEC Vtransform (default 2)")
