@@ -401,21 +401,39 @@ def create_model_info_dict():
         NN['L4','Lm']  = 484     # Lm in input file
         NN['L4','Mm']  = 1139     # Mm in input file
         
+
+    server_cfg = {
+        'expanse':  {'cores_per_node': 128, 'ntilei': 8, 'ntilej': 16, 'coawst_nodes': 2},  # 256 total -> 128 ROMS, 128 SWAN
+        'swell':    {'cores_per_node': 36,  'ntilei': 12, 'ntilej': 36, 'coawst_nodes': 14}, # 504 total -> 432 ROMS, 72 SWAN
+        'rockfish': {'cores_per_node': 62,  'ntilei': 4, 'ntilej': 10, 'coawst_nodes': 1},  # 62 budget (leaves 2 for OS) -> 40 ROMS, 22 SWAN
+    }
+
+    cfg = server_cfg[PFM['server']]
+    cores_per_node = cfg['cores_per_node']
+
+    import math 
+
     if lv4_model == 'ROMS':
-        NN['L4','ntilei'] = 4 # swell was: 14    # 6 number of tiles in I-direction
-        NN['L4','ntilej'] = 10 # swell was: 36    # 18 number of tiles in J-direction
-        NN['L4','np'] = NN['L4','ntilei'] * NN['L4','ntilej'] # total number of processors
-        NN['L4','nnodes'] = int( NN['L4','np'] / 36  )  # 3 number of nodes to be used.  not for .infile but for slurm!
-    if lv4_model == 'COAWST':
-        # need to remember: np_swan will add to np_roms --> np_swan = 36 + ntilei=4 * ntilej=12 = 48 = 84
-        # swan = 60, ni=12, nj=37. swan too slow.
-        NN['L4','np_swan']   = 22 # making something up for rockfish. swell was: 72    # 60 number of CPUs for swan,
-        NN['L4','ntilei'] = 4 # swell was: 12    # 12 number of tiles in I-direction
-        NN['L4','ntilej'] = 10 # swell was: 36    # 37 number of tiles in J-direction
-        NN['L4','np_roms'] = NN['L4','ntilei'] * NN['L4','ntilej'] # total number of processors
-        NN['L4','np_tot'] = NN['L4','np_swan'] + NN['L4','np_roms']
-        NN['L4','nnodes'] = int( NN['L4','np_tot'] / 36  )  # 3 number of nodes to be used.  not for .infile but for slurm! 
-        PFM['swan_to_roms'] = '720.0d0'
+        # cfg used to max available nodes when using compute --> expanse has 128
+        NN['L4', 'ntilei'] = cfg['ntilei']
+        NN['L4', 'ntilej'] = cfg['ntilej']
+        # number of cpu's to request
+        NN['L4', 'np'] = NN['L4', 'ntilei'] * NN['L4', 'ntilej']
+        # number of nodes to request
+        NN['L4', 'nnodes'] = math.ceil(NN['L4', 'np'] / cores_per_node)
+
+    elif lv4_model == 'COAWST':
+        NN['L4', 'ntilei'] = cfg['ntilei']
+        NN['L4', 'ntilej'] = cfg['ntilej']
+        NN['L4', 'np_roms'] = NN['L4', 'ntilei'] * NN['L4', 'ntilej']
+        NN['L4', 'nnodes'] = cfg['coawst_nodes']
+        NN['L4', 'np_tot'] = NN['L4', 'nnodes'] * cores_per_node
+        NN['L4', 'np_swan'] = NN['L4', 'np_tot'] - NN['L4', 'np_roms']
+
+        if NN['L4', 'np_swan'] <= 0:
+            raise ValueError(f"ROMS uses {NN['L4', 'np_roms']} cores, leaving none for SWAN on {NN['L4', 'nnodes']} node(s).")
+
+    PFM['swan_to_roms'] = '720.0d0'
 
 # timing info
     tt=dict()
